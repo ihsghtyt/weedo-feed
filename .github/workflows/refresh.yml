@@ -9,6 +9,11 @@ on:
         description: Simulate a refresh failure and keep the previous feed
         type: boolean
         default: false
+  push:
+    branches:
+      - main
+    paths:
+      - "ops/simulate-fail"
   pull_request:
 
 permissions:
@@ -37,7 +42,19 @@ jobs:
         run: python3 -B test_refresh.py
 
       - name: Run publisher tests
-        run: python3 -B test_publish.py
+        run: |
+          python3 -B test_publish.py
+          python3 -B test_collect_real.py
+
+      - name: Snapshot published feed
+        if: github.event_name != 'pull_request'
+        run: |
+          if [ -f feed.json ]; then
+            sha256sum feed.json | awk '{print $1}' > /tmp/feed.sha256
+            cp feed.json /tmp/feed.before.json
+          else
+            echo "missing" > /tmp/feed.sha256
+          fi
 
       - name: Generate synthetic feed
         id: generate
@@ -47,18 +64,25 @@ jobs:
         run: |
           set +e
           args=(--run-id "${GITHUB_RUN_ID}")
-          if [ "${SIMULATE_FAILURE}" = "true" ]; then
+          if [ "${SIMULATE_FAILURE}" = "true" ] || [ -f ops/simulate-fail ]; then
             args+=(--simulate-failure)
           fi
           python3 -B publish.py "${args[@]}"
           echo "exit_code=$?" >> "$GITHUB_OUTPUT"
           exit 0
 
+      - name: Collect real menus into an artifact
+        id: real
+        if: github.event_name != 'pull_request' && steps.generate.outputs.exit_code == '0'
+        continue-on-error: true
+        run: |
+          python3 -B collect_real.py --artifact-dir "$RUNNER_TEMP/weedo-real-artifact"
+
       - name: Validate published JSON
         if: github.event_name != 'pull_request'
         run: |
           python3 -B - <<'PY'
-          import json, os, sys
+          import hashlib, os, sys
           sys.path.insert(0, "kit")
           import refresh as r
           schema = r.load_json("schema.json")
@@ -75,6 +99,9 @@ jobs:
               for shop in feed["dispensaries"]:
                   if not shop["name"].startswith("TEST "):
                       raise SystemExit("non-synthetic shop name: " + shop["name"])
+                  for product in shop["products"]:
+                      if not product["name"].startswith("TEST "):
+                          raise SystemExit("non-synthetic product name: " + product["name"])
           elif not os.path.exists("feed.json"):
               raise SystemExit("feed.json missing after a failed first run")
           else:
@@ -82,8 +109,25 @@ jobs:
               errs = r.validate(feed, schema)
               if errs:
                   raise SystemExit("preserved feed.json is invalid: " + "; ".join(errs[:10]))
+              before = open("/tmp/feed.sha256", encoding="utf-8").read().strip()
+              after = hashlib.sha256(open("feed.json", "rb").read()).hexdigest()
+              if before != after:
+                  raise SystemExit("failed run changed feed.json")
+          real = status.get("real_collection")
+          if real and real.get("published"):
+              raise SystemExit("real collection must not be marked published")
           print("validation ok; feed_written=", feed_written, "ok=", status.get("ok"))
           PY
+
+      - name: Upload real collection artifact
+        if: github.event_name != 'pull_request' && steps.generate.outputs.exit_code == '0'
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: real-collection-${{ github.run_id }}
+          path: ${{ runner.temp }}/weedo-real-artifact
+          if-no-files-found: warn
+          retention-days: 7
 
       - name: Commit feed, status, and log
         if: github.event_name != 'pull_request'
