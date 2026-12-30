@@ -1,10 +1,10 @@
 {
   "errors": [],
-  "feed_generated_at": "2026-12-30T07:32:00Z",
+  "feed_generated_at": "2026-12-30T07:43:04Z",
   "feed_written": true,
-  "finished_at": "2026-12-30T07:32:02Z",
-  "last_run": "2026-12-30T07:32:00Z",
-  "last_success_generated_at": "2026-12-30T07:32:00Z",
+  "finished_at": "2026-12-30T07:43:05Z",
+  "last_run": "2026-12-30T07:43:04Z",
+  "last_success_generated_at": "2026-12-30T07:43:04Z",
   "mode": "synthetic",
   "ok": true,
   "probes": {
@@ -24,25 +24,25 @@
       "url": "https://dutchie.com/embedded-menu/sweetbuds-dispensary1"
     }
   },
-  "run_id": "local-probe",
+  "run_id": "52705272336",
   "shops": {
     "md-frederick-test-alpha": {
       "error": null,
-      "fetched_at": "2026-12-30T07:32:00Z",
+      "fetched_at": "2026-12-30T07:43:04Z",
       "kept_previous": false,
       "products": 2,
       "status": "ok"
     },
     "md-frederick-test-beta": {
       "error": null,
-      "fetched_at": "2026-12-30T07:32:00Z",
+      "fetched_at": "2026-12-30T07:43:04Z",
       "kept_previous": false,
       "products": 2,
       "status": "ok"
     },
     "md-frederick-test-gamma": {
       "error": null,
-      "fetched_at": "2026-12-30T07:32:00Z",
+      "fetched_at": "2026-12-30T07:43:04Z",
       "kept_previous": false,
       "products": 2,
       "status": "ok"
