@@ -62,6 +62,7 @@ class PublishTests(unittest.TestCase):
         self.assertTrue(status["ok"])
         self.assertEqual(status["last_success_generated_at"], feed["generated_at"])
         self.assertEqual(status["probes"], {})
+        self.assertNotIn("real_collection", status)
 
     def test_second_run_changes_timestamps(self):
         publish.run(skip_probes=True, run_id="t1")
