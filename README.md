@@ -39,6 +39,8 @@ Sweet Buds is not fetched live. The generator reads `ops/sweetbuds.json` when th
 
 A failed real collection cannot overwrite `feed.json`. The collector writes only to the artifact directory and checks that the published feed bytes did not change.
 
+Real-mode `status.json` follows a frozen contract: `mode` is `"real"`, top-level `status` is `ok`, `degraded`, or `error`, and each shop `status` is `ok`, `kept_previous`, or `error`. A carried-over shop such as Sweet Buds uses `kept_previous: true`, keeps its older `fetched_at`, and keeps its previous product count. `total_products` and the per-shop counts must match `feed.json`. Real mode publishes when at least one shop is fresh and every other shop is `kept_previous`. It never publishes if every shop failed. That code path is covered by `test_real_publish.py`. Pages still serves the synthetic feed.
+
 ## Trigger a run manually
 
 1. Open [Actions → Refresh synthetic feed](https://github.com/ihsghtyt/weedo-feed/actions/workflows/refresh.yml).
