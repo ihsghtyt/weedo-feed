@@ -14,7 +14,7 @@
         "zip": "21703"
       },
       "delivery": false,
-      "fetched_at": "2026-12-30T07:44:28Z",
+      "fetched_at": "2026-12-30T07:49:33Z",
       "hours": {
         "fri": "09:00-17:00",
         "mon": "09:00-17:00",
@@ -38,7 +38,7 @@
           "brand": "TEST Brand",
           "category": "flower",
           "cbd_pct": 0.0,
-          "fetched_at": "2026-12-30T07:44:28Z",
+          "fetched_at": "2026-12-30T07:49:33Z",
           "id": "md-frederick-test-alpha:test-brand-test-alpha-flower-3-5g",
           "in_stock": true,
           "menu": "adult",
@@ -55,7 +55,7 @@
           "brand": "TEST Brand",
           "category": "vape",
           "cbd_pct": 0.0,
-          "fetched_at": "2026-12-30T07:44:28Z",
+          "fetched_at": "2026-12-30T07:49:33Z",
           "id": "md-frederick-test-alpha:test-brand-test-alpha-vape-1g",
           "in_stock": true,
           "menu": "adult",
@@ -79,7 +79,7 @@
         "zip": "21703"
       },
       "delivery": false,
-      "fetched_at": "2026-12-30T07:44:28Z",
+      "fetched_at": "2026-12-30T07:49:33Z",
       "hours": {
         "fri": "09:00-17:00",
         "mon": "09:00-17:00",
@@ -103,7 +103,7 @@
           "brand": "TEST Brand",
           "category": "edible",
           "cbd_pct": 0.0,
-          "fetched_at": "2026-12-30T07:44:28Z",
+          "fetched_at": "2026-12-30T07:49:33Z",
           "id": "md-frederick-test-beta:test-brand-test-beta-edible-each",
           "in_stock": true,
           "menu": "med",
@@ -120,7 +120,7 @@
           "brand": "TEST Brand",
           "category": "pre-roll",
           "cbd_pct": 0.0,
-          "fetched_at": "2026-12-30T07:44:28Z",
+          "fetched_at": "2026-12-30T07:49:33Z",
           "id": "md-frederick-test-beta:test-brand-test-beta-pre-roll-1g",
           "in_stock": true,
           "menu": "med",
@@ -144,7 +144,7 @@
         "zip": "21703"
       },
       "delivery": false,
-      "fetched_at": "2026-12-30T07:44:28Z",
+      "fetched_at": "2026-12-30T07:49:33Z",
       "hours": {
         "fri": "09:00-17:00",
         "mon": "09:00-17:00",
@@ -168,7 +168,7 @@
           "brand": "TEST Brand",
           "category": "concentrate",
           "cbd_pct": 0.0,
-          "fetched_at": "2026-12-30T07:44:28Z",
+          "fetched_at": "2026-12-30T07:49:33Z",
           "id": "md-frederick-test-gamma:test-brand-test-gamma-concentrate-1g",
           "in_stock": true,
           "menu": null,
@@ -185,7 +185,7 @@
           "brand": "TEST Brand",
           "category": "other",
           "cbd_pct": 0.0,
-          "fetched_at": "2026-12-30T07:44:28Z",
+          "fetched_at": "2026-12-30T07:49:33Z",
           "id": "md-frederick-test-gamma:test-brand-test-gamma-other-each",
           "in_stock": true,
           "menu": null,
@@ -202,6 +202,6 @@
       "website": "https://example.test/weedo-synthetic"
     }
   ],
-  "generated_at": "2026-12-30T07:44:28Z",
+  "generated_at": "2026-12-30T07:49:33Z",
   "schema_version": "1.2"
 }

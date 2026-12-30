@@ -1,14 +1,12 @@
 {
-  "errors": [
-    "simulated failure"
-  ],
-  "feed_generated_at": "2026-12-30T07:44:28Z",
-  "feed_written": false,
-  "finished_at": "2026-12-30T07:48:36Z",
-  "last_run": "2026-12-30T07:48:35Z",
-  "last_success_generated_at": "2026-12-30T07:44:28Z",
+  "errors": [],
+  "feed_generated_at": "2026-12-30T07:49:33Z",
+  "feed_written": true,
+  "finished_at": "2026-12-30T07:49:34Z",
+  "last_run": "2026-12-30T07:49:33Z",
+  "last_success_generated_at": "2026-12-30T07:49:33Z",
   "mode": "synthetic",
-  "ok": false,
+  "ok": true,
   "probes": {
     "gleaf_sweed": {
       "error": null,
@@ -26,30 +24,83 @@
       "url": "https://dutchie.com/embedded-menu/sweetbuds-dispensary1"
     }
   },
-  "run_id": "52706051593",
+  "real_collection": {
+    "artifact": "real-feed.json",
+    "errors": [
+      "md-frederick-sweet-buds-dispensary: FileNotFoundError: [Errno 2] No such file or directory: '/tmp/weedo-real-7qe4utf5/missing-sweetbuds.json'",
+      "sweetbuds.json was not provided"
+    ],
+    "exit_code": 2,
+    "feed_generated_at": "2026-12-30T07:49:34Z",
+    "generator_stdout": "2026-12-30T07:49:40Z {\"errors\": [], \"feed_written\": true, \"last_run\": \"2026-12-30T07:49:34Z\", \"shops\": {\"md-frederick-gleaf-frederick\": {\"error\": null, \"products\": 798, \"status\": \"ok\"}, \"md-frederick-green-goods-frederick\": {\"error\": null, \"products\": 905, \"status\": \"ok\"}, \"md-frederick-sweet-buds-dispensary\": {\"error\": \"FileNotFoundError: [Errno 2] No such file or directory: '/tmp/weedo-real-7qe4utf5/missing-sweetbuds.json'\", \"products\": 0, \"status\": \"error\"}}, \"status\": \"degraded\", \"warnings\": [\"Sweet Buds data is stale or missing\"]}\n",
+    "http": {
+      "gleaf_sweed": {
+        "error": null,
+        "http_status": 200,
+        "method": "POST",
+        "url": "https://web-ui-production.sweedpos.com/_api/Products/GetProductList"
+      },
+      "green_goods_jane": {
+        "error": null,
+        "http_status": 200,
+        "method": "GET",
+        "url": "https://visitgreengoods.com/shop-maryland/store/5470/shop-all"
+      },
+      "sweet_buds_dutchie": {
+        "error": null,
+        "http_status": 403,
+        "method": "GET",
+        "url": "https://dutchie.com/embedded-menu/sweetbuds-dispensary1"
+      }
+    },
+    "ok": false,
+    "published": false,
+    "shops": {
+      "md-frederick-gleaf-frederick": {
+        "error": null,
+        "kept_previous": false,
+        "products": 798,
+        "status": "ok"
+      },
+      "md-frederick-green-goods-frederick": {
+        "error": null,
+        "kept_previous": false,
+        "products": 905,
+        "status": "ok"
+      },
+      "md-frederick-sweet-buds-dispensary": {
+        "error": "FileNotFoundError: [Errno 2] No such file or directory: '/tmp/weedo-real-7qe4utf5/missing-sweetbuds.json'",
+        "kept_previous": false,
+        "products": 0,
+        "status": "error"
+      }
+    },
+    "sweetbuds_file": null
+  },
+  "run_id": "52706191392",
   "shops": {
     "md-frederick-test-alpha": {
-      "error": "simulated failure",
-      "fetched_at": "2026-12-30T07:44:28Z",
-      "kept_previous": true,
+      "error": null,
+      "fetched_at": "2026-12-30T07:49:33Z",
+      "kept_previous": false,
       "products": 2,
-      "status": "error"
+      "status": "ok"
     },
     "md-frederick-test-beta": {
-      "error": "simulated failure",
-      "fetched_at": "2026-12-30T07:44:28Z",
-      "kept_previous": true,
+      "error": null,
+      "fetched_at": "2026-12-30T07:49:33Z",
+      "kept_previous": false,
       "products": 2,
-      "status": "error"
+      "status": "ok"
     },
     "md-frederick-test-gamma": {
-      "error": "simulated failure",
-      "fetched_at": "2026-12-30T07:44:28Z",
-      "kept_previous": true,
+      "error": null,
+      "fetched_at": "2026-12-30T07:49:33Z",
+      "kept_previous": false,
       "products": 2,
-      "status": "error"
+      "status": "ok"
     }
   },
-  "status": "error",
+  "status": "ok",
   "total_products": 6
 }
