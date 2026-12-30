@@ -1,0 +1,355 @@
+{
+  "$id": "/schema.json",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "definitions": {
+    "address": {
+      "additionalProperties": false,
+      "properties": {
+        "city": {
+          "$ref": "#/definitions/nullableString"
+        },
+        "state": {
+          "$ref": "#/definitions/nullableString"
+        },
+        "street": {
+          "$ref": "#/definitions/nullableString"
+        },
+        "zip": {
+          "$ref": "#/definitions/nullableString"
+        }
+      },
+      "required": [
+        "city",
+        "state",
+        "street",
+        "zip"
+      ],
+      "type": "object"
+    },
+    "dispensary": {
+      "additionalProperties": false,
+      "properties": {
+        "address": {
+          "$ref": "#/definitions/address"
+        },
+        "delivery": {
+          "$ref": "#/definitions/nullableBoolean"
+        },
+        "fetched_at": {
+          "$ref": "#/definitions/nullableIso8601Utc"
+        },
+        "hours": {
+          "$ref": "#/definitions/hours"
+        },
+        "id": {
+          "description": "Stable slug, e.g. md-frederick-<name-slug>",
+          "type": "string"
+        },
+        "license_type": {
+          "enum": [
+            "rec",
+            "med",
+            "both",
+            null
+          ],
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "menu_source": {
+          "$ref": "#/definitions/menuSource"
+        },
+        "name": {
+          "type": "string"
+        },
+        "phone": {
+          "$ref": "#/definitions/nullableString"
+        },
+        "pickup": {
+          "$ref": "#/definitions/nullableBoolean"
+        },
+        "products": {
+          "items": {
+            "$ref": "#/definitions/product"
+          },
+          "type": "array"
+        },
+        "website": {
+          "$ref": "#/definitions/nullableString"
+        }
+      },
+      "required": [
+        "address",
+        "delivery",
+        "fetched_at",
+        "hours",
+        "id",
+        "license_type",
+        "menu_source",
+        "name",
+        "phone",
+        "pickup",
+        "products",
+        "website"
+      ],
+      "type": "object"
+    },
+    "hours": {
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "fri": {
+              "$ref": "#/definitions/hoursWindow"
+            },
+            "mon": {
+              "$ref": "#/definitions/hoursWindow"
+            },
+            "sat": {
+              "$ref": "#/definitions/hoursWindow"
+            },
+            "sun": {
+              "$ref": "#/definitions/hoursWindow"
+            },
+            "thu": {
+              "$ref": "#/definitions/hoursWindow"
+            },
+            "tue": {
+              "$ref": "#/definitions/hoursWindow"
+            },
+            "wed": {
+              "$ref": "#/definitions/hoursWindow"
+            }
+          },
+          "required": [
+            "fri",
+            "mon",
+            "sat",
+            "sun",
+            "thu",
+            "tue",
+            "wed"
+          ],
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "hoursWindow": {
+      "oneOf": [
+        {
+          "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]-([01][0-9]|2[0-3]):[0-5][0-9]$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "iso8601Utc": {
+      "description": "ISO-8601 UTC timestamp ending in Z",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]+)?Z$",
+      "type": "string"
+    },
+    "menuSource": {
+      "additionalProperties": false,
+      "properties": {
+        "platform": {
+          "enum": [
+            "dutchie",
+            "jane",
+            "weedmaps",
+            "leafly",
+            "website",
+            "other",
+            null
+          ],
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "url": {
+          "$ref": "#/definitions/nullableString"
+        }
+      },
+      "required": [
+        "platform",
+        "url"
+      ],
+      "type": "object"
+    },
+    "nullableBoolean": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "nullableIso8601Utc": {
+      "oneOf": [
+        {
+          "$ref": "#/definitions/iso8601Utc"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "nullableNumber": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "nullableString": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "product": {
+      "additionalProperties": false,
+      "properties": {
+        "brand": {
+          "$ref": "#/definitions/nullableString"
+        },
+        "category": {
+          "enum": [
+            "flower",
+            "pre-roll",
+            "vape",
+            "edible",
+            "concentrate",
+            "other"
+          ],
+          "type": "string"
+        },
+        "cbd_pct": {
+          "$ref": "#/definitions/nullableNumber"
+        },
+        "fetched_at": {
+          "$ref": "#/definitions/nullableIso8601Utc"
+        },
+        "id": {
+          "description": "<dispensary id>:<slug of brand+name+size>",
+          "type": "string"
+        },
+        "in_stock": {
+          "$ref": "#/definitions/nullableBoolean"
+        },
+        "menu": {
+          "description": "Optional. Menu from which the product's published price_usd was taken: adult (adult-use/recreational) or med (medical). Null when the source does not clearly state the menu or the product was retained from older data without this information.",
+          "enum": [
+            "adult",
+            "med",
+            null
+          ],
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "name": {
+          "type": "string"
+        },
+        "price_usd": {
+          "$ref": "#/definitions/nullableNumber"
+        },
+        "size": {
+          "$ref": "#/definitions/nullableString"
+        },
+        "size_g": {
+          "description": "Optional total net weight of the product in grams, parsed only from this product's own size or name text. Multipacks with an explicit multiplier are the total (5 x 0.5g = 2.5). Cannabis-retail ounces: 1/8 = 3.5, 1/4 = 7, 1/2 = 14, 1 oz = 28. Null when unknown, not a dry weight (mg doses, ml, each, unit counts), or ambiguous. The original size text is unchanged.",
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "source_url": {
+          "$ref": "#/definitions/nullableString"
+        },
+        "strain": {
+          "$ref": "#/definitions/nullableString"
+        },
+        "strain_type": {
+          "enum": [
+            "indica",
+            "sativa",
+            "hybrid",
+            null
+          ],
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "thc_pct": {
+          "$ref": "#/definitions/nullableNumber"
+        }
+      },
+      "required": [
+        "brand",
+        "category",
+        "cbd_pct",
+        "fetched_at",
+        "id",
+        "in_stock",
+        "name",
+        "price_usd",
+        "size",
+        "source_url",
+        "strain",
+        "strain_type",
+        "thc_pct"
+      ],
+      "type": "object"
+    }
+  },
+  "description": "Public JSON feed of dispensaries and products for Weedo.live and other bots.",
+  "properties": {
+    "coverage": {
+      "additionalProperties": false,
+      "properties": {
+        "label": {
+          "type": "string"
+        },
+        "zips": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "label",
+        "zips"
+      ],
+      "type": "object"
+    },
+    "dispensaries": {
+      "items": {
+        "$ref": "#/definitions/dispensary"
+      },
+      "type": "array"
+    },
+    "generated_at": {
+      "$ref": "#/definitions/iso8601Utc"
+    },
+    "schema_version": {
+      "const": "1.2",
+      "type": "string"
+    }
+  },
+  "required": [
+    "coverage",
+    "dispensaries",
+    "generated_at",
+    "schema_version"
+  ],
+  "title": "Weedo.live dispensary feed v1",
+  "type": "object"
+}

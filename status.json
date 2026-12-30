@@ -1,0 +1,53 @@
+{
+  "errors": [],
+  "feed_generated_at": "2026-12-30T07:32:00Z",
+  "feed_written": true,
+  "finished_at": "2026-12-30T07:32:02Z",
+  "last_run": "2026-12-30T07:32:00Z",
+  "last_success_generated_at": "2026-12-30T07:32:00Z",
+  "mode": "synthetic",
+  "ok": true,
+  "probes": {
+    "gleaf_sweed": {
+      "error": null,
+      "http_status": 404,
+      "url": "https://web-ui-production.sweedpos.com/_api/Products/GetProductList"
+    },
+    "green_goods_jane": {
+      "error": null,
+      "http_status": 200,
+      "url": "https://visitgreengoods.com/shop-maryland/store/5470/shop-all"
+    },
+    "sweet_buds_dutchie": {
+      "error": null,
+      "http_status": 403,
+      "url": "https://dutchie.com/embedded-menu/sweetbuds-dispensary1"
+    }
+  },
+  "run_id": "local-probe",
+  "shops": {
+    "md-frederick-test-alpha": {
+      "error": null,
+      "fetched_at": "2026-12-30T07:32:00Z",
+      "kept_previous": false,
+      "products": 2,
+      "status": "ok"
+    },
+    "md-frederick-test-beta": {
+      "error": null,
+      "fetched_at": "2026-12-30T07:32:00Z",
+      "kept_previous": false,
+      "products": 2,
+      "status": "ok"
+    },
+    "md-frederick-test-gamma": {
+      "error": null,
+      "fetched_at": "2026-12-30T07:32:00Z",
+      "kept_previous": false,
+      "products": 2,
+      "status": "ok"
+    }
+  },
+  "status": "ok",
+  "total_products": 6
+}

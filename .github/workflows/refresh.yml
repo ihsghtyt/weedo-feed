@@ -1,0 +1,105 @@
+name: Refresh synthetic feed
+
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+    inputs:
+      simulate_failure:
+        description: Simulate a refresh failure and keep the previous feed
+        type: boolean
+        default: false
+  pull_request:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: weedo-feed-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'pull_request' && github.head_ref || github.ref }}
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run existing generator tests
+        working-directory: kit
+        run: python3 -B test_refresh.py
+
+      - name: Run publisher tests
+        run: python3 -B test_publish.py
+
+      - name: Generate synthetic feed
+        id: generate
+        if: github.event_name != 'pull_request'
+        env:
+          SIMULATE_FAILURE: ${{ github.event.inputs.simulate_failure || 'false' }}
+        run: |
+          set +e
+          args=(--run-id "${GITHUB_RUN_ID}")
+          if [ "${SIMULATE_FAILURE}" = "true" ]; then
+            args+=(--simulate-failure)
+          fi
+          python3 -B publish.py "${args[@]}"
+          echo "exit_code=$?" >> "$GITHUB_OUTPUT"
+          exit 0
+
+      - name: Validate published JSON
+        if: github.event_name != 'pull_request'
+        run: |
+          python3 -B - <<'PY'
+          import json, os, sys
+          sys.path.insert(0, "kit")
+          import refresh as r
+          schema = r.load_json("schema.json")
+          r.check_schema_supported(schema)
+          status = r.load_json("status.json")
+          if status.get("mode") != "synthetic":
+              raise SystemExit("status.json is not marked synthetic")
+          feed_written = bool(status.get("feed_written"))
+          if feed_written:
+              feed = r.load_json("feed.json")
+              errs = r.validate(feed, schema)
+              if errs:
+                  raise SystemExit("feed.json failed validation: " + "; ".join(errs[:10]))
+              for shop in feed["dispensaries"]:
+                  if not shop["name"].startswith("TEST "):
+                      raise SystemExit("non-synthetic shop name: " + shop["name"])
+          elif not os.path.exists("feed.json"):
+              raise SystemExit("feed.json missing after a failed first run")
+          else:
+              feed = r.load_json("feed.json")
+              errs = r.validate(feed, schema)
+              if errs:
+                  raise SystemExit("preserved feed.json is invalid: " + "; ".join(errs[:10]))
+          print("validation ok; feed_written=", feed_written, "ok=", status.get("ok"))
+          PY
+
+      - name: Commit feed, status, and log
+        if: github.event_name != 'pull_request'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add feed.json status.json logs/refresh-log.jsonl
+          if git diff --cached --quiet; then
+            echo "no published file changes"
+            exit 0
+          fi
+          git commit -m "Refresh synthetic feed (run ${GITHUB_RUN_ID})"
+          git push origin HEAD:main
+
+      - name: Fail the job when refresh failed
+        if: github.event_name != 'pull_request' && steps.generate.outputs.exit_code != '0'
+        run: |
+          echo "Refresh failed; previous feed.json was kept. See status.json and logs/refresh-log.jsonl."
+          exit 1

@@ -1,0 +1,207 @@
+{
+  "coverage": {
+    "label": "Frederick, MD",
+    "zips": [
+      "21703"
+    ]
+  },
+  "dispensaries": [
+    {
+      "address": {
+        "city": "Frederick",
+        "state": "MD",
+        "street": "100 TEST Alpha Street",
+        "zip": "21703"
+      },
+      "delivery": false,
+      "fetched_at": "2026-12-30T07:32:00Z",
+      "hours": {
+        "fri": "09:00-17:00",
+        "mon": "09:00-17:00",
+        "sat": "09:00-17:00",
+        "sun": null,
+        "thu": "09:00-17:00",
+        "tue": "09:00-17:00",
+        "wed": "09:00-17:00"
+      },
+      "id": "md-frederick-test-alpha",
+      "license_type": "both",
+      "menu_source": {
+        "platform": "other",
+        "url": "https://example.test/weedo-synthetic"
+      },
+      "name": "TEST Alpha Dispensary",
+      "phone": "(301) 555-0101",
+      "pickup": true,
+      "products": [
+        {
+          "brand": "TEST Brand",
+          "category": "flower",
+          "cbd_pct": 0.0,
+          "fetched_at": "2026-12-30T07:32:00Z",
+          "id": "md-frederick-test-alpha:test-brand-test-alpha-flower-3-5g",
+          "in_stock": true,
+          "menu": "adult",
+          "name": "TEST Alpha Flower",
+          "price_usd": 1.11,
+          "size": "3.5g",
+          "size_g": 3.5,
+          "source_url": "https://example.test/weedo-synthetic",
+          "strain": "TEST Strain",
+          "strain_type": "hybrid",
+          "thc_pct": 1.0
+        },
+        {
+          "brand": "TEST Brand",
+          "category": "vape",
+          "cbd_pct": 0.0,
+          "fetched_at": "2026-12-30T07:32:00Z",
+          "id": "md-frederick-test-alpha:test-brand-test-alpha-vape-1g",
+          "in_stock": true,
+          "menu": "adult",
+          "name": "TEST Alpha Vape",
+          "price_usd": 2.22,
+          "size": "1g",
+          "size_g": 1,
+          "source_url": "https://example.test/weedo-synthetic",
+          "strain": "TEST Strain",
+          "strain_type": "hybrid",
+          "thc_pct": 1.0
+        }
+      ],
+      "website": "https://example.test/weedo-synthetic"
+    },
+    {
+      "address": {
+        "city": "Frederick",
+        "state": "MD",
+        "street": "200 TEST Beta Street",
+        "zip": "21703"
+      },
+      "delivery": false,
+      "fetched_at": "2026-12-30T07:32:00Z",
+      "hours": {
+        "fri": "09:00-17:00",
+        "mon": "09:00-17:00",
+        "sat": "09:00-17:00",
+        "sun": null,
+        "thu": "09:00-17:00",
+        "tue": "09:00-17:00",
+        "wed": "09:00-17:00"
+      },
+      "id": "md-frederick-test-beta",
+      "license_type": "both",
+      "menu_source": {
+        "platform": "other",
+        "url": "https://example.test/weedo-synthetic"
+      },
+      "name": "TEST Beta Dispensary",
+      "phone": "(301) 555-0102",
+      "pickup": true,
+      "products": [
+        {
+          "brand": "TEST Brand",
+          "category": "edible",
+          "cbd_pct": 0.0,
+          "fetched_at": "2026-12-30T07:32:00Z",
+          "id": "md-frederick-test-beta:test-brand-test-beta-edible-each",
+          "in_stock": true,
+          "menu": "med",
+          "name": "TEST Beta Edible",
+          "price_usd": 4.44,
+          "size": "Each",
+          "size_g": null,
+          "source_url": "https://example.test/weedo-synthetic",
+          "strain": "TEST Strain",
+          "strain_type": "hybrid",
+          "thc_pct": 1.0
+        },
+        {
+          "brand": "TEST Brand",
+          "category": "pre-roll",
+          "cbd_pct": 0.0,
+          "fetched_at": "2026-12-30T07:32:00Z",
+          "id": "md-frederick-test-beta:test-brand-test-beta-pre-roll-1g",
+          "in_stock": true,
+          "menu": "med",
+          "name": "TEST Beta Pre-Roll",
+          "price_usd": 3.33,
+          "size": "1g",
+          "size_g": 1,
+          "source_url": "https://example.test/weedo-synthetic",
+          "strain": "TEST Strain",
+          "strain_type": "hybrid",
+          "thc_pct": 1.0
+        }
+      ],
+      "website": "https://example.test/weedo-synthetic"
+    },
+    {
+      "address": {
+        "city": "Frederick",
+        "state": "MD",
+        "street": "300 TEST Gamma Street",
+        "zip": "21703"
+      },
+      "delivery": false,
+      "fetched_at": "2026-12-30T07:32:00Z",
+      "hours": {
+        "fri": "09:00-17:00",
+        "mon": "09:00-17:00",
+        "sat": "09:00-17:00",
+        "sun": null,
+        "thu": "09:00-17:00",
+        "tue": "09:00-17:00",
+        "wed": "09:00-17:00"
+      },
+      "id": "md-frederick-test-gamma",
+      "license_type": "both",
+      "menu_source": {
+        "platform": "other",
+        "url": "https://example.test/weedo-synthetic"
+      },
+      "name": "TEST Gamma Dispensary",
+      "phone": "(301) 555-0103",
+      "pickup": true,
+      "products": [
+        {
+          "brand": "TEST Brand",
+          "category": "concentrate",
+          "cbd_pct": 0.0,
+          "fetched_at": "2026-12-30T07:32:00Z",
+          "id": "md-frederick-test-gamma:test-brand-test-gamma-concentrate-1g",
+          "in_stock": true,
+          "menu": null,
+          "name": "TEST Gamma Concentrate",
+          "price_usd": 5.55,
+          "size": "1g",
+          "size_g": 1,
+          "source_url": "https://example.test/weedo-synthetic",
+          "strain": "TEST Strain",
+          "strain_type": "hybrid",
+          "thc_pct": 1.0
+        },
+        {
+          "brand": "TEST Brand",
+          "category": "other",
+          "cbd_pct": 0.0,
+          "fetched_at": "2026-12-30T07:32:00Z",
+          "id": "md-frederick-test-gamma:test-brand-test-gamma-other-each",
+          "in_stock": true,
+          "menu": null,
+          "name": "TEST Gamma Other",
+          "price_usd": 6.66,
+          "size": "Each",
+          "size_g": null,
+          "source_url": "https://example.test/weedo-synthetic",
+          "strain": "TEST Strain",
+          "strain_type": "hybrid",
+          "thc_pct": 1.0
+        }
+      ],
+      "website": "https://example.test/weedo-synthetic"
+    }
+  ],
+  "generated_at": "2026-12-30T07:32:00Z",
+  "schema_version": "1.2"
+}
