@@ -1,0 +1,10 @@
+{
+  "output_dir": "~/public_html/feed",
+  "sweetbuds_file": "sweetbuds.json",
+  "seed_feed": "seed-feed.json",
+  "lock_file": "refresh.lock",
+  "timeout_seconds": 60,
+  "max_runtime_seconds": 900,
+  "sweetbuds_stale_hours": 24,
+  "only_eastern_hours": true
+}

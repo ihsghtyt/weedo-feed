@@ -1,0 +1,82 @@
+{
+  "address": {
+    "city": "Frederick",
+    "state": "MD",
+    "street": "3 TEST Street",
+    "zip": "21703"
+  },
+  "delivery": false,
+  "fetched_at": "2026-12-29T12:00:00Z",
+  "hours": {
+    "fri": "10:00-18:00",
+    "mon": "10:00-18:00",
+    "sat": "10:00-18:00",
+    "sun": "10:00-16:00",
+    "thu": "10:00-18:00",
+    "tue": "10:00-18:00",
+    "wed": "10:00-18:00"
+  },
+  "id": "md-frederick-sweet-buds-dispensary",
+  "license_type": "both",
+  "menu_source": {
+    "platform": "dutchie",
+    "url": "https://example.test/sweet-buds"
+  },
+  "name": "TEST Sweet Buds Fixture",
+  "phone": "(301) 555-0100",
+  "pickup": true,
+  "products": [
+    {
+      "brand": "TEST Brand",
+      "category": "flower",
+      "cbd_pct": 0.1,
+      "fetched_at": "2026-12-29T12:00:00Z",
+      "id": "md-frederick-sweet-buds-dispensary:test-brand-test-eta-flower-3-5g",
+      "in_stock": true,
+      "menu": null,
+      "name": "TEST Eta Flower",
+      "price_usd": 7.77,
+      "size": "3.5g",
+      "size_g": 3.5,
+      "source_url": "https://example.test/menu",
+      "strain": "TEST Strain",
+      "strain_type": "hybrid",
+      "thc_pct": 1.23
+    },
+    {
+      "brand": "TEST Brand",
+      "category": "other",
+      "cbd_pct": 0.1,
+      "fetched_at": "2026-12-29T12:00:00Z",
+      "id": "md-frederick-sweet-buds-dispensary:test-brand-test-iota-other-each",
+      "in_stock": true,
+      "menu": null,
+      "name": "TEST Iota Other",
+      "price_usd": 9.99,
+      "size": "Each",
+      "size_g": null,
+      "source_url": "https://example.test/menu",
+      "strain": "TEST Strain",
+      "strain_type": "hybrid",
+      "thc_pct": 1.23
+    },
+    {
+      "brand": "TEST Brand",
+      "category": "vape",
+      "cbd_pct": 0.1,
+      "fetched_at": "2026-12-29T12:00:00Z",
+      "id": "md-frederick-sweet-buds-dispensary:test-brand-test-theta-vape-0-5g",
+      "in_stock": true,
+      "menu": null,
+      "name": "TEST Theta Vape",
+      "price_usd": 8.88,
+      "size": "0.5g",
+      "size_g": 0.5,
+      "source_url": "https://example.test/menu",
+      "strain": "TEST Strain",
+      "strain_type": "hybrid",
+      "thc_pct": 1.23
+    }
+  ],
+  "website": "https://example.test/md-frederick-sweet-buds-dispensary"
+}

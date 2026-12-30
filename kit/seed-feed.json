@@ -1,0 +1,258 @@
+{
+  "coverage": {
+    "label": "Frederick, MD",
+    "zips": [
+      "21703"
+    ]
+  },
+  "dispensaries": [
+    {
+      "address": {
+        "city": "Frederick",
+        "state": "MD",
+        "street": "1 TEST Street",
+        "zip": "21703"
+      },
+      "delivery": false,
+      "fetched_at": "2026-12-29T12:00:00Z",
+      "hours": {
+        "fri": "10:00-18:00",
+        "mon": "10:00-18:00",
+        "sat": "10:00-18:00",
+        "sun": "10:00-16:00",
+        "thu": "10:00-18:00",
+        "tue": "10:00-18:00",
+        "wed": "10:00-18:00"
+      },
+      "id": "md-frederick-gleaf-frederick",
+      "license_type": "both",
+      "menu_source": {
+        "platform": "other",
+        "url": "https://example.test/gleaf"
+      },
+      "name": "TEST gLeaf Fixture",
+      "phone": "(301) 555-0100",
+      "pickup": true,
+      "products": [
+        {
+          "brand": "TEST Brand",
+          "category": "flower",
+          "cbd_pct": 0.1,
+          "fetched_at": "2026-12-29T12:00:00Z",
+          "id": "md-frederick-gleaf-frederick:test-brand-test-alpha-flower-3-5g",
+          "in_stock": true,
+          "menu": "adult",
+          "name": "TEST Alpha Flower",
+          "price_usd": 1.11,
+          "size": "3.5g",
+          "size_g": 3.5,
+          "source_url": "https://example.test/menu",
+          "strain": "TEST Strain",
+          "strain_type": "hybrid",
+          "thc_pct": 1.23
+        },
+        {
+          "brand": "TEST Brand",
+          "category": "vape",
+          "cbd_pct": 0.1,
+          "fetched_at": "2026-12-29T12:00:00Z",
+          "id": "md-frederick-gleaf-frederick:test-brand-test-beta-vape-1g",
+          "in_stock": true,
+          "menu": "med",
+          "name": "TEST Beta Vape",
+          "price_usd": 2.22,
+          "size": "1g",
+          "size_g": 1,
+          "source_url": "https://example.test/menu",
+          "strain": "TEST Strain",
+          "strain_type": "hybrid",
+          "thc_pct": 1.23
+        },
+        {
+          "brand": "TEST Brand",
+          "category": "pre-roll",
+          "cbd_pct": 0.1,
+          "fetched_at": "2026-12-29T12:00:00Z",
+          "id": "md-frederick-gleaf-frederick:test-brand-test-gamma-pre-roll-1g",
+          "in_stock": true,
+          "menu": "adult",
+          "name": "TEST Gamma Pre-Roll",
+          "price_usd": 3.33,
+          "size": "1g",
+          "size_g": 1,
+          "source_url": "https://example.test/menu",
+          "strain": "TEST Strain",
+          "strain_type": "hybrid",
+          "thc_pct": 1.23
+        }
+      ],
+      "website": "https://example.test/md-frederick-gleaf-frederick"
+    },
+    {
+      "address": {
+        "city": "Frederick",
+        "state": "MD",
+        "street": "2 TEST Street",
+        "zip": "21703"
+      },
+      "delivery": false,
+      "fetched_at": "2026-12-29T12:00:00Z",
+      "hours": {
+        "fri": "10:00-18:00",
+        "mon": "10:00-18:00",
+        "sat": "10:00-18:00",
+        "sun": "10:00-16:00",
+        "thu": "10:00-18:00",
+        "tue": "10:00-18:00",
+        "wed": "10:00-18:00"
+      },
+      "id": "md-frederick-green-goods-frederick",
+      "license_type": "both",
+      "menu_source": {
+        "platform": "jane",
+        "url": "https://example.test/green-goods"
+      },
+      "name": "TEST Green Goods Fixture",
+      "phone": "(301) 555-0100",
+      "pickup": true,
+      "products": [
+        {
+          "brand": "TEST Brand",
+          "category": "flower",
+          "cbd_pct": 0.1,
+          "fetched_at": "2026-12-29T12:00:00Z",
+          "id": "md-frederick-green-goods-frederick:test-brand-test-delta-flower-7g",
+          "in_stock": true,
+          "menu": "adult",
+          "name": "TEST Delta Flower",
+          "price_usd": 4.44,
+          "size": "7g",
+          "size_g": 7,
+          "source_url": "https://example.test/menu",
+          "strain": "TEST Strain",
+          "strain_type": "hybrid",
+          "thc_pct": 1.23
+        },
+        {
+          "brand": "TEST Brand",
+          "category": "edible",
+          "cbd_pct": 0.1,
+          "fetched_at": "2026-12-29T12:00:00Z",
+          "id": "md-frederick-green-goods-frederick:test-brand-test-epsilon-edible-each",
+          "in_stock": true,
+          "menu": "med",
+          "name": "TEST Epsilon Edible",
+          "price_usd": 5.55,
+          "size": "Each",
+          "size_g": null,
+          "source_url": "https://example.test/menu",
+          "strain": "TEST Strain",
+          "strain_type": "hybrid",
+          "thc_pct": 1.23
+        },
+        {
+          "brand": "TEST Brand",
+          "category": "concentrate",
+          "cbd_pct": 0.1,
+          "fetched_at": "2026-12-29T12:00:00Z",
+          "id": "md-frederick-green-goods-frederick:test-brand-test-zeta-concentrate-1g",
+          "in_stock": true,
+          "menu": "adult",
+          "name": "TEST Zeta Concentrate",
+          "price_usd": 6.66,
+          "size": "1g",
+          "size_g": 1,
+          "source_url": "https://example.test/menu",
+          "strain": "TEST Strain",
+          "strain_type": "hybrid",
+          "thc_pct": 1.23
+        }
+      ],
+      "website": "https://example.test/md-frederick-green-goods-frederick"
+    },
+    {
+      "address": {
+        "city": "Frederick",
+        "state": "MD",
+        "street": "3 TEST Street",
+        "zip": "21703"
+      },
+      "delivery": false,
+      "fetched_at": "2026-12-29T12:00:00Z",
+      "hours": {
+        "fri": "10:00-18:00",
+        "mon": "10:00-18:00",
+        "sat": "10:00-18:00",
+        "sun": "10:00-16:00",
+        "thu": "10:00-18:00",
+        "tue": "10:00-18:00",
+        "wed": "10:00-18:00"
+      },
+      "id": "md-frederick-sweet-buds-dispensary",
+      "license_type": "both",
+      "menu_source": {
+        "platform": "dutchie",
+        "url": "https://example.test/sweet-buds"
+      },
+      "name": "TEST Sweet Buds Fixture",
+      "phone": "(301) 555-0100",
+      "pickup": true,
+      "products": [
+        {
+          "brand": "TEST Brand",
+          "category": "flower",
+          "cbd_pct": 0.1,
+          "fetched_at": "2026-12-29T12:00:00Z",
+          "id": "md-frederick-sweet-buds-dispensary:test-brand-test-eta-flower-3-5g",
+          "in_stock": true,
+          "menu": null,
+          "name": "TEST Eta Flower",
+          "price_usd": 7.77,
+          "size": "3.5g",
+          "size_g": 3.5,
+          "source_url": "https://example.test/menu",
+          "strain": "TEST Strain",
+          "strain_type": "hybrid",
+          "thc_pct": 1.23
+        },
+        {
+          "brand": "TEST Brand",
+          "category": "other",
+          "cbd_pct": 0.1,
+          "fetched_at": "2026-12-29T12:00:00Z",
+          "id": "md-frederick-sweet-buds-dispensary:test-brand-test-iota-other-each",
+          "in_stock": true,
+          "menu": null,
+          "name": "TEST Iota Other",
+          "price_usd": 9.99,
+          "size": "Each",
+          "size_g": null,
+          "source_url": "https://example.test/menu",
+          "strain": "TEST Strain",
+          "strain_type": "hybrid",
+          "thc_pct": 1.23
+        },
+        {
+          "brand": "TEST Brand",
+          "category": "vape",
+          "cbd_pct": 0.1,
+          "fetched_at": "2026-12-29T12:00:00Z",
+          "id": "md-frederick-sweet-buds-dispensary:test-brand-test-theta-vape-0-5g",
+          "in_stock": true,
+          "menu": null,
+          "name": "TEST Theta Vape",
+          "price_usd": 8.88,
+          "size": "0.5g",
+          "size_g": 0.5,
+          "source_url": "https://example.test/menu",
+          "strain": "TEST Strain",
+          "strain_type": "hybrid",
+          "thc_pct": 1.23
+        }
+      ],
+      "website": "https://example.test/md-frederick-sweet-buds-dispensary"
+    }
+  ],
+  "generated_at": "2026-12-29T12:00:00Z",
+  "schema_version": "1.2"
+}

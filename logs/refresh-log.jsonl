@@ -1,0 +1,2 @@
+{"error": null, "mode": "synthetic", "ok": true, "product_counts": {"md-frederick-test-alpha": 2, "md-frederick-test-beta": 2, "md-frederick-test-gamma": 2}, "run_id": "local-init", "timestamp": "2026-12-30T07:31:52Z"}
+{"error": null, "mode": "synthetic", "ok": true, "product_counts": {"md-frederick-test-alpha": 2, "md-frederick-test-beta": 2, "md-frederick-test-gamma": 2}, "run_id": "local-probe", "timestamp": "2026-12-30T07:32:02Z"}
