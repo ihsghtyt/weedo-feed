@@ -1,10 +1,10 @@
 {
   "errors": [],
-  "feed_generated_at": "2026-12-30T07:49:33Z",
+  "feed_generated_at": "2026-12-30T15:40:03Z",
   "feed_written": true,
-  "finished_at": "2026-12-30T07:49:34Z",
-  "last_run": "2026-12-30T07:49:33Z",
-  "last_success_generated_at": "2026-12-30T07:49:33Z",
+  "finished_at": "2026-12-30T15:40:04Z",
+  "last_run": "2026-12-30T15:40:03Z",
+  "last_success_generated_at": "2026-12-30T15:40:03Z",
   "mode": "synthetic",
   "ok": true,
   "probes": {
@@ -27,12 +27,12 @@
   "real_collection": {
     "artifact": "real-feed.json",
     "errors": [
-      "md-frederick-sweet-buds-dispensary: FileNotFoundError: [Errno 2] No such file or directory: '/tmp/weedo-real-7qe4utf5/missing-sweetbuds.json'",
+      "md-frederick-sweet-buds-dispensary: FileNotFoundError: [Errno 2] No such file or directory: '/tmp/weedo-real-gs6z0iyl/missing-sweetbuds.json'",
       "sweetbuds.json was not provided"
     ],
     "exit_code": 2,
-    "feed_generated_at": "2026-12-30T07:49:34Z",
-    "generator_stdout": "2026-12-30T07:49:40Z {\"errors\": [], \"feed_written\": true, \"last_run\": \"2026-12-30T07:49:34Z\", \"shops\": {\"md-frederick-gleaf-frederick\": {\"error\": null, \"products\": 798, \"status\": \"ok\"}, \"md-frederick-green-goods-frederick\": {\"error\": null, \"products\": 905, \"status\": \"ok\"}, \"md-frederick-sweet-buds-dispensary\": {\"error\": \"FileNotFoundError: [Errno 2] No such file or directory: '/tmp/weedo-real-7qe4utf5/missing-sweetbuds.json'\", \"products\": 0, \"status\": \"error\"}}, \"status\": \"degraded\", \"warnings\": [\"Sweet Buds data is stale or missing\"]}\n",
+    "feed_generated_at": "2026-12-30T15:40:04Z",
+    "generator_stdout": "2026-12-30T15:40:11Z {\"errors\": [], \"feed_written\": true, \"last_run\": \"2026-12-30T15:40:04Z\", \"shops\": {\"md-frederick-gleaf-frederick\": {\"error\": null, \"products\": 793, \"status\": \"ok\"}, \"md-frederick-green-goods-frederick\": {\"error\": null, \"products\": 903, \"status\": \"ok\"}, \"md-frederick-sweet-buds-dispensary\": {\"error\": \"FileNotFoundError: [Errno 2] No such file or directory: '/tmp/weedo-real-gs6z0iyl/missing-sweetbuds.json'\", \"products\": 0, \"status\": \"error\"}}, \"status\": \"degraded\", \"warnings\": [\"Sweet Buds data is stale or missing\"]}\n",
     "http": {
       "gleaf_sweed": {
         "error": null,
@@ -59,17 +59,17 @@
       "md-frederick-gleaf-frederick": {
         "error": null,
         "kept_previous": false,
-        "products": 798,
+        "products": 793,
         "status": "ok"
       },
       "md-frederick-green-goods-frederick": {
         "error": null,
         "kept_previous": false,
-        "products": 905,
+        "products": 903,
         "status": "ok"
       },
       "md-frederick-sweet-buds-dispensary": {
-        "error": "FileNotFoundError: [Errno 2] No such file or directory: '/tmp/weedo-real-7qe4utf5/missing-sweetbuds.json'",
+        "error": "FileNotFoundError: [Errno 2] No such file or directory: '/tmp/weedo-real-gs6z0iyl/missing-sweetbuds.json'",
         "kept_previous": false,
         "products": 0,
         "status": "error"
@@ -77,25 +77,25 @@
     },
     "sweetbuds_file": null
   },
-  "run_id": "52706191392",
+  "run_id": "52782981607",
   "shops": {
     "md-frederick-test-alpha": {
       "error": null,
-      "fetched_at": "2026-12-30T07:49:33Z",
+      "fetched_at": "2026-12-30T15:40:03Z",
       "kept_previous": false,
       "products": 2,
       "status": "ok"
     },
     "md-frederick-test-beta": {
       "error": null,
-      "fetched_at": "2026-12-30T07:49:33Z",
+      "fetched_at": "2026-12-30T15:40:03Z",
       "kept_previous": false,
       "products": 2,
       "status": "ok"
     },
     "md-frederick-test-gamma": {
       "error": null,
-      "fetched_at": "2026-12-30T07:49:33Z",
+      "fetched_at": "2026-12-30T15:40:03Z",
       "kept_previous": false,
       "products": 2,
       "status": "ok"
