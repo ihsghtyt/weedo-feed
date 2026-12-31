@@ -17,7 +17,7 @@ GitHub Pages serves the repository root:
 
 ## How refresh works
 
-A GitHub Actions workflow runs every 30 minutes (`cron: */30 * * * *`) on the default branch, and can also be started by hand.
+A GitHub Actions workflow runs every 30 minutes (`cron: 7,37 * * * *`) on the default branch, and can also be started by hand. The minutes are offset from :00 and :30 because GitHub often delays or drops schedules at the top of the hour.
 
 1. The existing generator in `kit/` is imported, not rewritten. Its validation, atomic write, and lock helpers are reused.
 2. Publication does **not** fetch live shop menus. `publish.py` builds a synthetic feed, stamps fresh `generated_at` and `fetched_at` values, and validates the result against schema 1.2.
