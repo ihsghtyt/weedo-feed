@@ -46,6 +46,7 @@ jobs:
           python3 -B test_publish.py
           python3 -B test_collect_real.py
           python3 -B test_real_publish.py
+          python3 -B test_schema_13.py
 
       - name: Snapshot published feed
         if: github.event_name != 'pull_request'

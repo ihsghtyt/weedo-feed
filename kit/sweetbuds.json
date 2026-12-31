@@ -41,7 +41,10 @@
       "source_url": "https://example.test/menu",
       "strain": "TEST Strain",
       "strain_type": "hybrid",
-      "thc_pct": 1.23
+      "thc_pct": 1.23,
+      "terpenes": null,
+      "total_terpenes_pct": null,
+      "original_price_usd": null
     },
     {
       "brand": "TEST Brand",
@@ -58,7 +61,10 @@
       "source_url": "https://example.test/menu",
       "strain": "TEST Strain",
       "strain_type": "hybrid",
-      "thc_pct": 1.23
+      "thc_pct": 1.23,
+      "terpenes": null,
+      "total_terpenes_pct": null,
+      "original_price_usd": null
     },
     {
       "brand": "TEST Brand",
@@ -75,7 +81,10 @@
       "source_url": "https://example.test/menu",
       "strain": "TEST Strain",
       "strain_type": "hybrid",
-      "thc_pct": 1.23
+      "thc_pct": 1.23,
+      "terpenes": null,
+      "total_terpenes_pct": null,
+      "original_price_usd": null
     }
   ],
   "website": "https://example.test/md-frederick-sweet-buds-dispensary"

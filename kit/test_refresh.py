@@ -342,7 +342,7 @@ class SizeGramsTests(unittest.TestCase):
     def test_schema_optional_nullable(self):
         schema = r.load_json(os.path.join(BASE, "schema.json"))
         feed = r.load_json(os.path.join(BASE, "seed-feed.json"))
-        self.assertEqual(feed["schema_version"], "1.2")
+        self.assertEqual(feed["schema_version"], "1.3")
         self.assertEqual(r.validate(feed, schema), [])
         p = feed["dispensaries"][0]["products"][0]
         original = p["size"]
@@ -393,11 +393,12 @@ class SizeMigrationTests(unittest.TestCase):
         expected = copy.deepcopy(_make_legacy(self.seed))
         r.add_sizes(expected["dispensaries"])
         r.add_menus(expected["dispensaries"])
+        r.add_v13(expected["dispensaries"])
         code, status = self.run_refresh(["gleaf"])
         self.assertEqual(code, 2, status)
         self.assertTrue(status["feed_written"])
         feed = r.load_json(os.path.join(self.out, "feed.json"))
-        self.assertEqual(feed["schema_version"], "1.2")
+        self.assertEqual(feed["schema_version"], "1.3")
         ids = lambda f: [[p["id"] for p in d["products"]] for d in f["dispensaries"]]
         self.assertEqual(ids(feed), ids(expected))
         for d in feed["dispensaries"]:
@@ -487,7 +488,7 @@ class MenuTests(unittest.TestCase):
         schema = r.load_json(os.path.join(BASE, "schema.json"))
         feed = r.load_json(os.path.join(BASE, "seed-feed.json"))
         p = feed["dispensaries"][0]["products"][0]
-        self.assertEqual(feed["schema_version"], "1.2")
+        self.assertEqual(feed["schema_version"], "1.3")
         for value in ("adult", "med", None):
             p["menu"] = value
             self.assertEqual(r.validate(feed, schema), [])
@@ -541,7 +542,7 @@ class MenuMigrationTests(unittest.TestCase):
         code, status = self.run_refresh(["gleaf"])
         self.assertEqual(code, 2, status)
         feed = r.load_json(os.path.join(self.out, "feed.json"))
-        self.assertEqual(feed["schema_version"], "1.2")
+        self.assertEqual(feed["schema_version"], "1.3")
         self.assertTrue(all(p["menu"] is None for p in self.shop(r.GLEAF_ID)["products"]))
         pairs = lambda d: [(p["id"], p["menu"]) for p in d["products"]]
         self.assertEqual(pairs(self.shop(r.GG_ID)), pairs(self.original(r.GG_ID)))

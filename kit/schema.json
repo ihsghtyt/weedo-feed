@@ -289,6 +289,50 @@
         },
         "thc_pct": {
           "$ref": "#/definitions/nullableNumber"
+        },
+        "original_price_usd": {
+          "description": "Optional. Source list or original price, only when the source gives a higher list price than the published price_usd. Never back-computed.",
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "terpenes": {
+          "description": "Optional. Terpenes reported by the source, sorted by pct descending. Null when the source has none. pct is null when only the name is known.",
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "name",
+                  "pct"
+                ],
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "pct": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "total_terpenes_pct": {
+          "description": "Optional. Total terpenes percent only when the source states a total. Never a sum of individual terpenes.",
+          "type": [
+            "number",
+            "null"
+          ]
         }
       },
       "required": [
@@ -340,7 +384,7 @@
       "$ref": "#/definitions/iso8601Utc"
     },
     "schema_version": {
-      "const": "1.2",
+      "const": "1.3",
       "type": "string"
     }
   },
@@ -350,6 +394,6 @@
     "generated_at",
     "schema_version"
   ],
-  "title": "Weedo.live dispensary feed v1",
+  "title": "Weedo.live dispensary feed v1.3",
   "type": "object"
 }
