@@ -49,7 +49,10 @@
           "source_url": "https://example.test/menu",
           "strain": "TEST Strain",
           "strain_type": "hybrid",
-          "thc_pct": 1.23
+          "thc_pct": 1.23,
+          "terpenes": null,
+          "total_terpenes_pct": null,
+          "original_price_usd": null
         },
         {
           "brand": "TEST Brand",
@@ -66,7 +69,10 @@
           "source_url": "https://example.test/menu",
           "strain": "TEST Strain",
           "strain_type": "hybrid",
-          "thc_pct": 1.23
+          "thc_pct": 1.23,
+          "terpenes": null,
+          "total_terpenes_pct": null,
+          "original_price_usd": null
         },
         {
           "brand": "TEST Brand",
@@ -83,7 +89,10 @@
           "source_url": "https://example.test/menu",
           "strain": "TEST Strain",
           "strain_type": "hybrid",
-          "thc_pct": 1.23
+          "thc_pct": 1.23,
+          "terpenes": null,
+          "total_terpenes_pct": null,
+          "original_price_usd": null
         }
       ],
       "website": "https://example.test/md-frederick-gleaf-frederick"
@@ -131,7 +140,10 @@
           "source_url": "https://example.test/menu",
           "strain": "TEST Strain",
           "strain_type": "hybrid",
-          "thc_pct": 1.23
+          "thc_pct": 1.23,
+          "terpenes": null,
+          "total_terpenes_pct": null,
+          "original_price_usd": null
         },
         {
           "brand": "TEST Brand",
@@ -148,7 +160,10 @@
           "source_url": "https://example.test/menu",
           "strain": "TEST Strain",
           "strain_type": "hybrid",
-          "thc_pct": 1.23
+          "thc_pct": 1.23,
+          "terpenes": null,
+          "total_terpenes_pct": null,
+          "original_price_usd": null
         },
         {
           "brand": "TEST Brand",
@@ -165,7 +180,10 @@
           "source_url": "https://example.test/menu",
           "strain": "TEST Strain",
           "strain_type": "hybrid",
-          "thc_pct": 1.23
+          "thc_pct": 1.23,
+          "terpenes": null,
+          "total_terpenes_pct": null,
+          "original_price_usd": null
         }
       ],
       "website": "https://example.test/md-frederick-green-goods-frederick"
@@ -213,7 +231,10 @@
           "source_url": "https://example.test/menu",
           "strain": "TEST Strain",
           "strain_type": "hybrid",
-          "thc_pct": 1.23
+          "thc_pct": 1.23,
+          "terpenes": null,
+          "total_terpenes_pct": null,
+          "original_price_usd": null
         },
         {
           "brand": "TEST Brand",
@@ -230,7 +251,10 @@
           "source_url": "https://example.test/menu",
           "strain": "TEST Strain",
           "strain_type": "hybrid",
-          "thc_pct": 1.23
+          "thc_pct": 1.23,
+          "terpenes": null,
+          "total_terpenes_pct": null,
+          "original_price_usd": null
         },
         {
           "brand": "TEST Brand",
@@ -247,12 +271,15 @@
           "source_url": "https://example.test/menu",
           "strain": "TEST Strain",
           "strain_type": "hybrid",
-          "thc_pct": 1.23
+          "thc_pct": 1.23,
+          "terpenes": null,
+          "total_terpenes_pct": null,
+          "original_price_usd": null
         }
       ],
       "website": "https://example.test/md-frederick-sweet-buds-dispensary"
     }
   ],
   "generated_at": "2026-12-29T12:00:00Z",
-  "schema_version": "1.2"
+  "schema_version": "1.3"
 }

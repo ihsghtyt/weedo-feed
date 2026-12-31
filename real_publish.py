@@ -115,7 +115,7 @@ def assemble(previous_feed, fresh_shops, started, finished, run_id, last_success
         r.add_sizes(dispensaries)
         r.add_menus(dispensaries)
         candidate = {
-            "schema_version": "1.2",
+            "schema_version": "1.3",
             "generated_at": started,
             "coverage": {"zips": ["21703"], "label": "Frederick, MD"},
             "dispensaries": dispensaries,

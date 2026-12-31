@@ -46,6 +46,21 @@ jobs:
           python3 -B test_publish.py
           python3 -B test_collect_real.py
           python3 -B test_real_publish.py
+          python3 -B test_schema_13.py
+
+      - name: Collect schema 1.3 preview artifact
+        if: github.event_name == 'pull_request'
+        run: |
+          python3 -B preview_collect.py --output-dir "$RUNNER_TEMP/weedo-preview"
+
+      - name: Upload schema 1.3 preview artifact
+        if: github.event_name == 'pull_request'
+        uses: actions/upload-artifact@v4
+        with:
+          name: real-preview-${{ github.run_id }}
+          path: ${{ runner.temp }}/weedo-preview
+          if-no-files-found: error
+          retention-days: 7
 
       - name: Snapshot published feed
         if: github.event_name != 'pull_request'

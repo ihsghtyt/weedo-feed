@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Standalone Weedo.live feed refresh (schema 1.2). Python 3.6+, standard library only."""
+"""Standalone Weedo.live feed refresh (schema 1.3). Python 3.6+, standard library only."""
 import argparse
 import copy
 import datetime as dt
@@ -375,6 +375,18 @@ def add_menus(dispensaries):
                 p["menu"] = None
 
 
+def add_v13(dispensaries):
+    """Keep recorded 1.3 fields; unknown or legacy products get null."""
+    for d in dispensaries:
+        for p in d["products"]:
+            if "terpenes" not in p:
+                p["terpenes"] = None
+            if "total_terpenes_pct" not in p:
+                p["total_terpenes_pct"] = None
+            if "original_price_usd" not in p:
+                p["original_price_usd"] = None
+
+
 def sweetbuds_menu(row, menu_url=None):
     """Menu type only when the Dutchie row or URL states it explicitly."""
     from urllib.parse import urlsplit, parse_qsl
@@ -478,6 +490,39 @@ def gleaf_pct(lab):
     return num(vals[0])
 
 
+def gleaf_terpenes(strain):
+    """Terpene names from strain tags. Percents are unknown, so each pct is null."""
+    tags = (strain or {}).get("terpenes") or []
+    names = []
+    seen = set()
+    for tag in tags:
+        if isinstance(tag, dict):
+            name = (tag.get("name") or "").strip()
+        else:
+            name = str(tag or "").strip()
+        if not name or name.lower() in seen:
+            continue
+        seen.add(name.lower())
+        names.append({"name": name, "pct": None})
+    if not names:
+        return None
+    names.sort(key=lambda item: item["name"].lower())
+    return names
+
+
+def gleaf_original_price(variant):
+    """List price only when promoPrice is the published price and list price is higher."""
+    promo = variant.get("promoPrice")
+    price = variant.get("price")
+    if promo is None or price is None:
+        return None
+    published = num(promo)
+    original = num(price)
+    if published is None or original is None or original <= published:
+        return None
+    return original
+
+
 def gleaf_products(data, fetched_at):
     merged = {}
     for sale in ("Medical", "Recreational"):  # recreational last so it wins price ties
@@ -509,8 +554,11 @@ def gleaf_products(data, fetched_at):
             "strain_type": strain_type((strain.get("prevalence") or {}).get("name")),
             "thc_pct": gleaf_pct(lab.get("thc")),
             "cbd_pct": gleaf_pct(lab.get("cbd")),
+            "terpenes": gleaf_terpenes(strain),
+            "total_terpenes_pct": gleaf_pct(lab.get("terpenes")),
             "size": size,
             "price_usd": num(price),
+            "original_price_usd": gleaf_original_price(v),
             "in_stock": (qty > 0) if isinstance(qty, (int, float)) else None,
             "source_url": GLEAF_API,
             "fetched_at": fetched_at,
@@ -634,6 +682,103 @@ def jane_price(p, key):
     return num(p.get("price_" + key))
 
 
+def jane_original_price(p, key):
+    """Regular Jane price only when a discounted price is published and the list price is higher."""
+    discounted = p.get("discounted_price_" + key)
+    regular = num(p.get("price_" + key))
+    published = num(discounted) if discounted is not None else None
+    if published is None or regular is None or regular <= published:
+        return None
+    return regular
+
+
+JANE_NOT_TERPENE = {
+    "CBC", "CBCA", "CBD", "CBDa", "CBDV", "CBDVA", "CBG", "CBGA", "CBN",
+    "THC", "THC8", "THC9", "THCA", "THCV", "THCVA",
+    "TotalCannabinoids", "TotalTerpenes",
+}
+
+
+def jane_reported(value):
+    """Jane uses 0 for not reported."""
+    parsed = num(value)
+    if parsed is None or parsed == 0:
+        return None
+    return parsed
+
+
+def jane_lab_rows(product, key):
+    for block in product.get("lab_results") or []:
+        if isinstance(block, dict) and block.get("price_id") == key:
+            rows = block.get("lab_results")
+            return rows if isinstance(rows, list) else []
+    return None
+
+
+def jane_compounds(rows):
+    out = {}
+    for row in rows or []:
+        if not isinstance(row, dict):
+            continue
+        if row.get("unit") not in (None, "%"):
+            continue
+        name = row.get("unit_id") or row.get("compound_name")
+        if not name:
+            continue
+        out[str(name)] = jane_reported(row.get("value"))
+    return out
+
+
+def jane_terpene_list(compounds):
+    items = []
+    for name, pct in compounds.items():
+        if name in JANE_NOT_TERPENE or pct is None:
+            continue
+        items.append({"name": name, "pct": pct})
+    if not items:
+        return None
+    items.sort(key=lambda item: (-item["pct"], item["name"]))
+    return items
+
+
+def jane_product_terpenes(product):
+    raw = product.get("terpenes")
+    if not raw:
+        return None
+    items = []
+    if isinstance(raw, list):
+        for entry in raw:
+            if isinstance(entry, dict):
+                name = (entry.get("name") or entry.get("compound_name") or "").strip()
+                pct = jane_reported(entry.get("pct") if "pct" in entry else entry.get("value"))
+            else:
+                name = str(entry or "").strip()
+                pct = None
+            if name:
+                items.append({"name": name, "pct": pct})
+    if not items:
+        return None
+    items.sort(key=lambda item: (-(item["pct"] or -1), item["name"]))
+    return items
+
+
+def jane_labs(product, key):
+    """THC, CBD, terpenes and stated total for this weight's own lab batch."""
+    rows = jane_lab_rows(product, key)
+    if rows:
+        compounds = jane_compounds(rows)
+        thc = compounds.get("THC")
+        if thc is None:
+            thc = compounds.get("THC9")
+        return thc, compounds.get("CBD"), jane_terpene_list(compounds), compounds.get("TotalTerpenes")
+    return (
+        jane_reported(product.get("percent_thc")),
+        jane_reported(product.get("percent_cbd")),
+        jane_product_terpenes(product),
+        jane_reported(product.get("total_terpenes_pct") or product.get("total_terpenes")),
+    )
+
+
 def gg_products(menus, fetched_at):
     # The adult-use and medical Jane stores sometimes list the same item under
     # different product_ids. Match on product_id first, then on brand+name+kind+size.
@@ -656,6 +801,7 @@ def gg_products(menus, fetched_at):
         src = f"https://visitgreengoods.com/shop-maryland/products/{p['product_id']}/{slug}" if slug else \
             f"https://visitgreengoods.com/shop-maryland/store/{GG_STORES[sale]}/shop-all"
         for key, size in jane_variants(p):
+            thc, cbd, terpenes, total_terpenes = jane_labs(p, key)
             out.append({
                 "_src": f"jane:{pid}:{key}",
                 "menu": "adult" if sale == "au" else "med",
@@ -664,10 +810,13 @@ def gg_products(menus, fetched_at):
                 "category": GG_CAT.get(kind, "other"),
                 "strain": None,  # Jane menu data has no separate strain field
                 "strain_type": strain_type(p.get("category")),
-                "thc_pct": num(p.get("percent_thc")),
-                "cbd_pct": num(p.get("percent_cbd")),
+                "thc_pct": thc,
+                "cbd_pct": cbd,
+                "terpenes": terpenes,
+                "total_terpenes_pct": total_terpenes,
                 "size": size,
                 "price_usd": jane_price(p, key),
+                "original_price_usd": jane_original_price(p, key),
                 "in_stock": True,  # Jane shop-all lists only items available to buy
                 "source_url": src,
                 "fetched_at": fetched_at,
@@ -863,7 +1012,7 @@ def validate(feed, schema):
 
 
 def wrap_dispensary(d, timestamp):
-    return {"schema_version": "1.2", "generated_at": timestamp,
+    return {"schema_version": "1.3", "generated_at": timestamp,
             "coverage": {"zips": ["21703"], "label": "Frederick, MD"},
             "dispensaries": [d]}
 
@@ -1037,14 +1186,15 @@ def run(simulate=None):
             previous_feed = load_json(source)
             # Accept a valid 1.0 or 1.1 fallback in memory. The file on disk changes only
             # when this run successfully publishes a new feed.
-            if isinstance(previous_feed, dict) and previous_feed.get("schema_version") in ("1.0", "1.1"):
+            if isinstance(previous_feed, dict) and previous_feed.get("schema_version") in ("1.0", "1.1", "1.2"):
                 legacy_schema = copy.deepcopy(schema)
                 legacy_schema["properties"]["schema_version"]["const"] = previous_feed["schema_version"]
                 if not validate(previous_feed, legacy_schema):
                     previous_feed = copy.deepcopy(previous_feed)
-                    previous_feed["schema_version"] = "1.2"
+                    previous_feed["schema_version"] = "1.3"
                     add_sizes(previous_feed["dispensaries"])
                     add_menus(previous_feed["dispensaries"])
+                    add_v13(previous_feed["dispensaries"])
             errs = validate(previous_feed, schema)
             if errs:
                 previous_feed = None
@@ -1118,6 +1268,7 @@ def run(simulate=None):
         dispensaries.sort(key=lambda d: d["id"])
         add_sizes(dispensaries)
         add_menus(dispensaries)
+        add_v13(dispensaries)
         feed = wrap_dispensary({}, started)
         feed["dispensaries"] = dispensaries
         errs = validate(feed, schema)

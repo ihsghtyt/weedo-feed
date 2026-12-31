@@ -111,12 +111,11 @@ class PublishTests(unittest.TestCase):
         self.assertEqual(json.loads(lines[0])["n"], 1)
         self.assertEqual(json.loads(lines[-1])["n"], 500)
 
-    def test_root_schema_matches_kit(self):
-        with open(os.path.join(ROOT, "schema.json"), "rb") as f:
-            root = f.read()
-        with open(os.path.join(ROOT, "kit", "schema.json"), "rb") as f:
-            kit = f.read()
-        self.assertEqual(root, kit)
+    def test_pages_schema_stays_1_2(self):
+        root = r.load_json(os.path.join(ROOT, "schema.json"))
+        kit = r.load_json(os.path.join(ROOT, "kit", "schema.json"))
+        self.assertEqual(root["properties"]["schema_version"]["const"], "1.2")
+        self.assertEqual(kit["properties"]["schema_version"]["const"], "1.3")
 
 
 if __name__ == "__main__":
