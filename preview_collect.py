@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 """Collect a real schema 1.3 preview. Does not write the Pages feed."""
+import argparse
 import json
 import os
 import sys
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 KIT = os.path.join(ROOT, "kit")
-PREVIEW = os.path.join(ROOT, "preview")
+PREVIEW = os.path.join(ROOT, "artifacts", "preview")
 sys.path.insert(0, ROOT)
 sys.path.insert(0, KIT)
 import refresh as r  # noqa: E402
@@ -64,7 +65,13 @@ def coverage(feed):
     return stats
 
 
-def main():
+def main(argv=None):
+    parser = argparse.ArgumentParser(description="Collect a real schema 1.3 preview artifact.")
+    parser.add_argument("--output-dir", default=PREVIEW)
+    args = parser.parse_args(argv)
+    output_dir = os.path.abspath(args.output_dir)
+    if os.path.realpath(output_dir) == os.path.realpath(ROOT):
+        raise SystemExit("preview output must not be the repository root")
     before = pages_bytes()
     started = r.now_utc()
     fresh = {}
@@ -121,9 +128,9 @@ def main():
         raise RuntimeError("preview feed failed schema 1.3: " + "; ".join(errs[:10]))
     real_publish.assert_status_shape(status)
     real_publish.assert_counts_match_feed(status, feed)
-    os.makedirs(PREVIEW, exist_ok=True)
-    r.atomic_write(os.path.join(PREVIEW, "feed.json"), feed)
-    r.atomic_write(os.path.join(PREVIEW, "status.json"), status)
+    os.makedirs(output_dir, exist_ok=True)
+    r.atomic_write(os.path.join(output_dir, "feed.json"), feed)
+    r.atomic_write(os.path.join(output_dir, "status.json"), status)
     if pages_bytes() != before:
         raise RuntimeError("preview collection changed the Pages feed.json")
     summary = {

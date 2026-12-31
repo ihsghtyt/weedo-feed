@@ -24,7 +24,7 @@ LOG_PATH = os.path.join(ROOT, "logs", "refresh-log.jsonl")
 LOG_KEEP = 500
 FEED_PATH = os.path.join(ROOT, "feed.json")
 STATUS_PATH = os.path.join(ROOT, "status.json")
-SCHEMA_PATH = os.path.join(KIT, "schema.json")
+SCHEMA_PATH = os.path.join(ROOT, "schema.json")
 LOCK_PATH = os.path.join(KIT, "refresh.lock")
 
 # Real menu sources used by kit/refresh.py. Sweet Buds is a file merge in the

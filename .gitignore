@@ -5,3 +5,5 @@ kit/refresh.lock
 .weedo-*.tmp
 artifacts/
 ops/sweetbuds.json
+preview/feed.json
+preview/status.json
